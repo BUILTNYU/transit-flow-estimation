@@ -4,7 +4,7 @@ def import_covar_matrix(dir,dim):
     """import covariance matrix from csv file"""
     
     try:
-        file = open(dir,'rU')
+        file = open(dir,'r')
     except IOError:
         # if covariance matrix doesn't exist, initialize to be id
         covar_matrix = np.identity(dim)

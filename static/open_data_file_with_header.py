@@ -2,7 +2,7 @@
 def open_data_file_with_header(file_dir):
     """Input file dir; output a list with header removed and elmt decomposed."""
 
-    with open(file_dir,'rU') as file:
+    with open(file_dir,'r') as file:
         file_lines = file.readlines()
         
         # note: there is a \n at the end of each line
