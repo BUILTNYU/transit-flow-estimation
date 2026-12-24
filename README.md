@@ -8,3 +8,7 @@ Welcome to point out the issues in these code. Welcome to use these code for res
 Contributors:
 Qi Liu, ql375@nyu.edu
 Joseph Chow, joseph.chow@nyu.edu
+
+## License
+
+Released under the NYU Non-Commercial Research License. See [LICENSE.md](LICENSE.md). For commercial licensing, contact the NYU Office of Industrial Liaison.
