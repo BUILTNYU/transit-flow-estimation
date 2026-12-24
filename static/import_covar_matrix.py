@@ -13,8 +13,8 @@ def import_covar_matrix(dir,dim):
         file.close()
         covar_matrix = np.zeros((dim,dim))
         for i in range(0,dim):
-            temp = temp.rstrip()
-            temp = file_lines[i].split(',')
+            temp = file_lines[i].rstrip()
+            temp = temp.split(',')
             for j in range(0,dim):
                 covar_matrix[i,j] = float(temp[j])
                 

@@ -356,6 +356,10 @@ def dynamic_schedule_based_ue_model(tn):
 	elif QUADRATIC_PROG_SOLVING_PKG == "gurobi" and platform.system() == 'Windows':
 		pass
 
+	elif QUADRATIC_PROG_SOLVING_PKG == "clarabel":
+		# Open-source option; the problem is built in each iteration.
+		from upper_level_clarabel import solve_upper_level_clarabel
+
 	elif QUADRATIC_PROG_SOLVING_PKG != "cvxopt" and QUADRATIC_PROG_SOLVING_PKG != "gurobi":
 		print()
 		print("    Error: Unkown method!")
@@ -793,6 +797,17 @@ def dynamic_schedule_based_ue_model(tn):
 
 				if temp_name[0] == 'f':
 					od_flow[int(temp_name[1]),int(temp_name[2]),int(temp_name[3])] = v.x
+
+		# Open-source solver, same formulation as gurobi.
+		elif QUADRATIC_PROG_SOLVING_PKG == "clarabel":
+
+			od_flow, obj_val = solve_upper_level_clarabel(od_flow_to_stop_prob, entry_count, exit_count, passby_count, C)
+			print('    Obj: %g' % obj_val)
+
+			with open("results/dynamic/obj_upper_level.csv", "w" if iteration_count == 0 else "a") as f:
+				if iteration_count != 0:
+					f.write('\n')
+				f.write(str(obj_val))
 
 		# Save results
 		np.save('results/dynamic/od_flow_upper_level_iteration_' + str(iteration_count), od_flow)

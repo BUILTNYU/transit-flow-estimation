@@ -22,7 +22,10 @@ Two modes are supported: 1) transit flow assignment mode; 2) transit flow estima
  - wifi_count_by_designated_period.csv
 
 ## Dependencies
-numpy, groubi (preferred) or cvxopt
+numpy, and one solver, selected with `QUADRATIC_PROG_SOLVING_PKG` in *config/config.json*:
+ - `gurobi` (default; needs a license beyond small problems)
+ - `clarabel` (free and open source; `pip install clarabel scipy`)
+ - `cvxopt`
 
 ## Naming Conventions for Variables:
  Transit Stops ID: N1, N2 ...;
