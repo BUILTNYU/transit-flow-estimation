@@ -1,4 +1,7 @@
-# transit-flow-estimation
+# SCOUT: Stop COUnts to Transit flows
+
+*Formerly Transit Flow Estimation.*
+
 This project contains two tools for transit flow estimation; one for schedule-based flow, one for static flow.
 The orgnization and structure of these two tools are similar; they have two modes: assginent mode and estimation mode.
 

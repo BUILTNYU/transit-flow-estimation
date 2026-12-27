@@ -1,4 +1,4 @@
-# Transit Flow Estimation Tool (static flow version) V1.0
+# SCOUT: Transit Flow Estimation Tool (static flow version) V1.0
 
 ## Descriptions
 This program is designed to estimate/predict transit flow based on hsitory measurement (count) data at stops.
